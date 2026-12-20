@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}Home | CivicEye{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="hero-content">
+        <p class="tagline">SMARTER CITIES START WITH YOU</p>
+
+        <h1>
+            See a Problem?<br>
+            <span>Report It. Track It.</span>
+        </h1>
+
+        <p class="hero-description">
+            CivicEye helps citizens report potholes, garbage,
+            water leakage and other civic problems.
+            Make your neighbourhood better, one report at a time.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#" class="primary-btn">Report a Problem</a>
+            <a href="#about" class="secondary-btn">Learn More</a>
+        </div>
+    </div>
+
+    <div class="hero-visual">
+        <div class="visual-card">
+            <div class="visual-icon">🏙️</div>
+            <h2>Your City. Your Voice.</h2>
+            <p>Be a part of the change.</p>
+        </div>
+    </div>
+</section>
+
+<section class="stats" id="issues">
+    <div class="stat">
+        <h2>01</h2>
+        <p>Report an Issue</p>
+    </div>
+
+    <div class="stat">
+        <h2>02</h2>
+        <p>Track Your Complaint</p>
+    </div>
+
+    <div class="stat">
+        <h2>03</h2>
+        <p>Follow Status Updates</p>
+    </div>
+</section>
+
+<section class="about" id="about">
+    <p class="tagline">ABOUT CIVICEYE</p>
+    <h2>Technology for Better Communities</h2>
+
+    <p>
+        CivicEye is an independent academic project designed
+        to make civic issue reporting and tracking easier.
+        It provides a platform for citizens to document
+        local problems and monitor their reported status.
+    </p>
+</section>
+
+{% endblock %}

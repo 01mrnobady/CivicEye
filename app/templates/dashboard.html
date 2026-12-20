@@ -1,0 +1,35 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | CivicEye{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-container">
+
+    <p class="tagline">CIVICEYE USER PORTAL</p>
+
+    <h1>Welcome, {{ user.full_name }}!</h1>
+
+    <p>You are successfully logged in.</p>
+
+    <div class="dashboard-card">
+        <h2>Your Account Details</h2>
+
+        <p><strong>Name:</strong> {{ user.full_name }}</p>
+
+        <p><strong>Email:</strong> {{ user.email }}</p>
+
+        <p><strong>Role:</strong> {{ user.role }}</p>
+
+        <p><strong>User ID:</strong> {{ user.id }}</p>
+    </div>
+
+    <p class="dashboard-note">
+        Your civic complaint dashboard will be built
+        in the next development milestone.
+    </p>
+
+</section>
+
+{% endblock %}
