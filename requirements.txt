@@ -1,0 +1,9 @@
+
+Flask
+Flask-SQLAlchemy
+Flask-Login
+Flask-WTF
+python-dotenv
+Pillow
+email-validator
+pytest
