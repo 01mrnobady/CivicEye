@@ -57,3 +57,39 @@ class Complaint(db.Model):
 
     def __repr__(self):
         return f"<Complaint {self.reference_no}>"
+
+    
+class ComplaintRemark(db.Model):
+
+    __tablename__ = "complaint_remarks"
+
+    id = db.Column(db.Integer, primary_key=True)
+
+    remark = db.Column(db.Text, nullable=False)
+
+    created_at = db.Column(
+        db.DateTime,
+        default=datetime.utcnow,
+        nullable=False
+    )
+
+    complaint_id = db.Column(
+        db.Integer,
+        db.ForeignKey("complaints.id"),
+        nullable=False
+    )
+
+    admin_id = db.Column(
+        db.Integer,
+        db.ForeignKey("users.id"),
+        nullable=False
+    )
+
+    admin = db.relationship(
+        "User",
+        backref="written_remarks"
+    )
+
+    def __repr__(self):
+        return f"<ComplaintRemark {self.id}>"
+
