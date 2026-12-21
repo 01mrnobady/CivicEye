@@ -1,0 +1,72 @@
+
+{% extends "base.html" %}
+
+{% block title %}Report a Problem | CivicEye{% endblock %}
+
+{% block content %}
+
+<section class="auth-container">
+    <div class="auth-card">
+
+        <h1>Report a Civic Problem</h1>
+
+        <p class="auth-description">
+            Help improve your neighbourhood by reporting
+            a civic issue. Provide accurate details below.
+        </p>
+
+        <form method="POST" enctype="multipart/form-data">
+            {{ form.hidden_tag() }}
+
+            <label>{{ form.category.label }}</label>
+            {{ form.category(class="form-input") }}
+
+            {% for error in form.category.errors %}
+                <span class="field-error">{{ error }}</span>
+            {% endfor %}
+
+            <label>{{ form.description.label }}</label>
+            {{ form.description(class="form-input", rows="5",
+                                placeholder="Describe the problem...") }}
+
+            {% for error in form.description.errors %}
+                <span class="field-error">{{ error }}</span>
+            {% endfor %}
+
+            <label>{{ form.location.label }}</label>
+            {{ form.location(class="form-input",
+                             placeholder="Enter street, area or landmark") }}
+
+            {% for error in form.location.errors %}
+                <span class="field-error">{{ error }}</span>
+            {% endfor %}
+
+            <div class="image-upload-section">
+
+                <label>{{ form.image.label }}</label>
+
+                {{ form.image(
+                    class="form-input",
+                    accept=".jpg,.jpeg,.png,image/jpeg,image/png"
+                ) }}
+
+                {% for error in form.image.errors %}
+                    <span class="field-error">{{ error }}</span>
+                {% endfor %}
+
+                <small>Upload JPG or PNG image. Maximum size: 5 MB.</small>
+
+            </div>
+
+            {{ form.submit(class="auth-submit") }}
+
+        </form>
+
+        <p class="auth-footer">
+            Please provide genuine and accurate information.
+        </p>
+
+    </div>
+</section>
+
+{% endblock %}

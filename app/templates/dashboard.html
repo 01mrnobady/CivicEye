@@ -11,24 +11,101 @@
 
     <h1>Welcome, {{ user.full_name }}!</h1>
 
-    <p>You are successfully logged in.</p>
+    <p>Manage your account and track your civic complaints.</p>
 
+    <!-- Account Details -->
     <div class="dashboard-card">
         <h2>Your Account Details</h2>
 
         <p><strong>Name:</strong> {{ user.full_name }}</p>
-
         <p><strong>Email:</strong> {{ user.email }}</p>
-
         <p><strong>Role:</strong> {{ user.role }}</p>
-
         <p><strong>User ID:</strong> {{ user.id }}</p>
     </div>
 
-    <p class="dashboard-note">
-        Your civic complaint dashboard will be built
-        in the next development milestone.
-    </p>
+    <!-- My Complaints -->
+    <div class="my-complaints-section">
+
+        <div class="complaints-heading">
+            <div>
+                <p class="tagline">YOUR REPORTS</p>
+                <h2>My Complaints</h2>
+                <p>Track the progress of the civic problems you reported.</p>
+            </div>
+
+            <a href="{{ url_for('report') }}" class="primary-btn">
+                + Report New Issue
+            </a>
+        </div>
+
+        {% if complaints %}
+
+            <div class="complaints-list">
+
+                {% for complaint in complaints %}
+
+                    <div class="complaint-card">
+
+                        <div class="complaint-card-header">
+                            <div>
+                                <span class="complaint-reference">
+                                    {{ complaint.reference_no }}
+                                </span>
+
+                                <h3>{{ complaint.category }}</h3>
+                            </div>
+
+                            <span class="complaint-status
+                                {{ complaint.status|lower|replace(' ', '-') }}">
+                                {{ complaint.status|replace('_', ' ')|title }}
+                            </span>
+                        </div>
+
+                        <p class="complaint-description">
+                            {{ complaint.description }}
+                            {% if complaint.image_filename %}
+    <div class="complaint-image">
+        <img
+            src="{{ url_for('complaint_image', complaint_id=complaint.id) }}"
+            alt="Photo attached to complaint {{ complaint.reference_no }}"
+            loading="lazy"
+        >
+    </div>
+{% endif %}
+                        </p>
+
+                        <div class="complaint-details">
+                            <p>
+                                <strong>Location:</strong>
+                                {{ complaint.location }}
+                            </p>
+
+                            <p>
+                                <strong>Submitted:</strong>
+                                {{ complaint.created_at.strftime('%d %b %Y, %I:%M %p') }}
+                            </p>
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="empty-complaints">
+                <h3>No complaints submitted yet.</h3>
+                <p>When you report a civic problem, it will appear here.</p>
+
+                <a href="{{ url_for('report') }}" class="primary-btn">
+                    Report Your First Issue
+                </a>
+            </div>
+
+        {% endif %}
+
+    </div>
 
 </section>
 

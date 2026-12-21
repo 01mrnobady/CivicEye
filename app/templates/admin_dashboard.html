@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard | CivicEye{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-container">
+
+    <p class="tagline">CIVICEYE ADMINISTRATION</p>
+
+    <h1>Admin Dashboard</h1>
+
+    <p>Monitor and manage civic complaints submitted by citizens.</p>
+
+    <div class="admin-stats">
+
+        <div class="admin-stat-card">
+            <h3>Total Complaints</h3>
+            <h2>{{ total_complaints }}</h2>
+        </div>
+
+        <div class="admin-stat-card">
+            <h3>Submitted</h3>
+            <h2>{{ submitted_count }}</h2>
+        </div>
+
+        <div class="admin-stat-card">
+            <h3>In Progress</h3>
+            <h2>{{ in_progress_count }}</h2>
+        </div>
+
+        <div class="admin-stat-card">
+            <h3>Resolved</h3>
+            <h2>{{ resolved_count }}</h2>
+        </div>
+
+    </div>
+
+    <div class="my-complaints-section">
+
+        <h2>All Citizen Complaints</h2>
+
+        {% if complaints %}
+
+            {% for complaint in complaints %}
+
+                <div class="complaint-card">
+
+                    <h3>{{ complaint.reference_no }}</h3>
+
+                    <p>
+                        <strong>Citizen:</strong>
+                        {{ complaint.reporter.full_name }}
+                    </p>
+
+                    <p>
+                        <strong>Category:</strong>
+                        {{ complaint.category }}
+                    </p>
+
+                    <p>
+                        <strong>Description:</strong>
+                        {{ complaint.description }}
+                    </p>
+
+                    <p>
+                        <strong>Location:</strong>
+                        {{ complaint.location }}
+                    </p>
+
+                   <p>
+    <strong>Current Status:</strong>
+    {{ complaint.status }}
+</p>
+
+<form
+    method="POST"
+    action="{{ url_for(
+        'update_complaint_status',
+        complaint_id=complaint.id
+    ) }}"
+    class="status-update-form"
+>
+
+    <input
+        type="hidden"
+        name="csrf_token"
+        value="{{ csrf_token() }}"
+    >
+
+    <label>Update Complaint Status</label>
+
+    <select name="status" class="form-input" required>
+
+        <option value="SUBMITTED"
+            {% if complaint.status == "SUBMITTED" %}selected{% endif %}>
+            Submitted
+        </option>
+
+        <option value="IN_PROGRESS"
+            {% if complaint.status == "IN_PROGRESS" %}selected{% endif %}>
+            In Progress
+        </option>
+
+        <option value="RESOLVED"
+            {% if complaint.status == "RESOLVED" %}selected{% endif %}>
+            Resolved
+        </option>
+
+    </select>
+
+    <button type="submit" class="auth-submit">
+        Update Status
+    </button>
+
+</form>
+                    {% if complaint.image_filename %}
+
+                        <div class="complaint-image">
+                            <img
+                                src="{{ url_for(
+                                    'complaint_image',
+                                    complaint_id=complaint.id
+                                ) }}"
+                                alt="Complaint image"
+                                loading="lazy"
+                            >
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>No complaints have been submitted yet.</p>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}
