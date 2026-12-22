@@ -13,20 +13,25 @@
 
     <p>Manage your account and track your civic complaints.</p>
 
-    <!-- Account Details -->
+    <!-- ACCOUNT DETAILS -->
+
     <div class="dashboard-card">
+
         <h2>Your Account Details</h2>
 
         <p><strong>Name:</strong> {{ user.full_name }}</p>
         <p><strong>Email:</strong> {{ user.email }}</p>
         <p><strong>Role:</strong> {{ user.role }}</p>
         <p><strong>User ID:</strong> {{ user.id }}</p>
+
     </div>
 
-    <!-- My Complaints -->
+    <!-- MY COMPLAINTS -->
+
     <div class="my-complaints-section">
 
         <div class="complaints-heading">
+
             <div>
                 <p class="tagline">YOUR REPORTS</p>
                 <h2>My Complaints</h2>
@@ -36,6 +41,7 @@
             <a href="{{ url_for('report') }}" class="primary-btn">
                 + Report New Issue
             </a>
+
         </div>
 
         {% if complaints %}
@@ -46,35 +52,55 @@
 
                     <div class="complaint-card">
 
+                        <!-- COMPLAINT HEADER -->
+
                         <div class="complaint-card-header">
+
                             <div>
+
                                 <span class="complaint-reference">
                                     {{ complaint.reference_no }}
                                 </span>
 
                                 <h3>{{ complaint.category }}</h3>
+
                             </div>
 
-                            <span class="complaint-status
-                                {{ complaint.status|lower|replace(' ', '-') }}">
+                            <span class="complaint-status {{ complaint.status|lower|replace('_', '-') }}">
                                 {{ complaint.status|replace('_', ' ')|title }}
                             </span>
+
                         </div>
+
+                        <!-- DESCRIPTION -->
 
                         <p class="complaint-description">
                             {{ complaint.description }}
-                            {% if complaint.image_filename %}
-    <div class="complaint-image">
-        <img
-            src="{{ url_for('complaint_image', complaint_id=complaint.id) }}"
-            alt="Photo attached to complaint {{ complaint.reference_no }}"
-            loading="lazy"
-        >
-    </div>
-{% endif %}
                         </p>
 
+                        <!-- COMPLAINT IMAGE -->
+
+                        {% if complaint.image_filename %}
+
+                            <div class="complaint-image">
+
+                                <img
+                                    src="{{ url_for(
+                                        'complaint_image',
+                                        complaint_id=complaint.id
+                                    ) }}"
+                                    alt="Photo attached to complaint {{ complaint.reference_no }}"
+                                    loading="lazy"
+                                >
+
+                            </div>
+
+                        {% endif %}
+
+                        <!-- COMPLAINT DETAILS -->
+
                         <div class="complaint-details">
+
                             <p>
                                 <strong>Location:</strong>
                                 {{ complaint.location }}
@@ -84,6 +110,98 @@
                                 <strong>Submitted:</strong>
                                 {{ complaint.created_at.strftime('%d %b %Y, %I:%M %p') }}
                             </p>
+
+                        </div>
+
+                        <!-- COMPLAINT ACTIVITY TIMELINE -->
+
+                        <div class="status-history-section">
+
+                            <h3>Complaint Activity Timeline</h3>
+
+                            {% if complaint.status_history %}
+
+                                {% for activity in complaint.status_history|sort(attribute='created_at') %}
+
+                                    <div class="status-history-item">
+
+                                        <p>
+                                            <strong>Status Changed:</strong>
+
+                                            {{ activity.previous_status|replace('_', ' ')|title }}
+
+                                            →
+
+                                            {{ activity.new_status|replace('_', ' ')|title }}
+                                        </p>
+
+                                        <div class="remark-meta">
+
+                                            <span>
+                                                Updated by:
+                                                {{ activity.admin.full_name }}
+                                            </span>
+
+                                            <span>
+                                                {{ activity.created_at.strftime('%d %b %Y, %I:%M %p') }}
+                                            </span>
+
+                                        </div>
+
+                                    </div>
+
+                                {% endfor %}
+
+                            {% else %}
+
+                                <p class="no-remarks">
+                                    No status changes recorded yet.
+                                </p>
+
+                            {% endif %}
+
+                        </div>
+
+                        <!-- ADMINISTRATIVE REMARK HISTORY -->
+
+                        <div class="citizen-remark-history">
+
+                            <h3>Administrative Updates</h3>
+
+                            {% if complaint.remarks %}
+
+                                {% for remark in complaint.remarks|sort(attribute='created_at') %}
+
+                                    <div class="citizen-remark-item">
+
+                                        <p>{{ remark.remark }}</p>
+
+                                        <div class="remark-meta">
+
+                                            <span>
+                                                Updated by:
+                                                {{ remark.admin.full_name }}
+                                            </span>
+
+                                            <span>
+                                                {{ remark.created_at.strftime('%d %b %Y, %I:%M %p') }}
+                                            </span>
+
+                                        </div>
+
+                                    </div>
+
+                                {% endfor %}
+
+                            {% else %}
+
+                                <p class="no-remarks">
+                                    No administrative updates yet.
+                                    Please check again later.
+                                </p>
+
+                            {% endif %}
+
                         </div>
 
                     </div>
@@ -95,12 +213,15 @@
         {% else %}
 
             <div class="empty-complaints">
+
                 <h3>No complaints submitted yet.</h3>
+
                 <p>When you report a civic problem, it will appear here.</p>
 
                 <a href="{{ url_for('report') }}" class="primary-btn">
                     Report Your First Issue
                 </a>
+
             </div>
 
         {% endif %}

@@ -1,3 +1,4 @@
+
 {% extends "base.html" %}
 
 {% block title %}Admin Dashboard | CivicEye{% endblock %}
@@ -40,6 +41,129 @@
 
         <h2>All Citizen Complaints</h2>
 
+<!-- SEARCH AND FILTER SECTION -->
+
+<form method="GET"
+      action="{{ url_for('admin_dashboard') }}"
+      class="admin-filter-form">
+
+    <div class="filter-search">
+
+        <label for="search">Search Complaints</label>
+
+        <input
+            type="text"
+            id="search"
+            name="q"
+            class="form-input"
+            placeholder="Reference number, citizen name or location..."
+            value="{{ search_query }}"
+        >
+
+    </div>
+
+    <div class="filter-group">
+
+        <div>
+            <label for="status">Filter by Status</label>
+
+            <select name="status" id="status" class="form-input">
+
+                <option value="">All Statuses</option>
+
+                <option value="SUBMITTED"
+                    {% if selected_status == "SUBMITTED" %}selected{% endif %}>
+                    Submitted
+                </option>
+
+                <option value="IN_PROGRESS"
+                    {% if selected_status == "IN_PROGRESS" %}selected{% endif %}>
+                    In Progress
+                </option>
+
+                <option value="RESOLVED"
+                    {% if selected_status == "RESOLVED" %}selected{% endif %}>
+                    Resolved
+                </option>
+
+            </select>
+        </div>
+
+        <div>
+            <label for="category">Filter by Category</label>
+
+            <select name="category" id="category" class="form-input">
+
+                <option value="">All Categories</option>
+
+                <option value="Potholes"
+                    {% if selected_category == "Potholes" %}selected{% endif %}>
+                    Potholes
+                </option>
+
+                <option value="Garbage"
+                    {% if selected_category == "Garbage" %}selected{% endif %}>
+                    Garbage
+                </option>
+
+                <option value="Water Leakage"
+                    {% if selected_category == "Water Leakage" %}selected{% endif %}>
+                    Water Leakage
+                </option>
+
+                <option value="Blocked Drains"
+                    {% if selected_category == "Blocked Drains" %}selected{% endif %}>
+                    Blocked Drains
+                </option>
+
+                <option value="Broken Streetlights"
+                    {% if selected_category == "Broken Streetlights" %}selected{% endif %}>
+                    Broken Streetlights
+                </option>
+
+                <option value="Damaged Footpaths"
+                    {% if selected_category == "Damaged Footpaths" %}selected{% endif %}>
+                    Damaged Footpaths
+                </option>
+
+                <option value="Open Manholes"
+                    {% if selected_category == "Open Manholes" %}selected{% endif %}>
+                    Open Manholes
+                </option>
+
+                <option value="Road Damage"
+                    {% if selected_category == "Road Damage" %}selected{% endif %}>
+                    Road Damage
+                </option>
+
+                <option value="Other"
+                    {% if selected_category == "Other" %}selected{% endif %}>
+                    Other
+                </option>
+
+            </select>
+        </div>
+
+    </div>
+
+    <div class="filter-actions">
+
+        <button type="submit" class="auth-submit">
+            Search & Filter
+        </button>
+
+        <a href="{{ url_for('admin_dashboard') }}" class="secondary-btn">
+            Clear Filters
+        </a>
+
+    </div>
+
+</form>
+
+<p class="filter-result-count">
+    Showing {{ complaints|length }} matching complaints.
+</p>
+
         {% if complaints %}
 
             {% for complaint in complaints %}
@@ -68,55 +192,61 @@
                         {{ complaint.location }}
                     </p>
 
-                   <p>
-    <strong>Current Status:</strong>
-    {{ complaint.status }}
-</p>
+                    <p>
+                        <strong>Current Status:</strong>
+                        {{ complaint.status }}
+                    </p>
 
-<form
-    method="POST"
-    action="{{ url_for(
-        'update_complaint_status',
-        complaint_id=complaint.id
-    ) }}"
-    class="status-update-form"
->
+                    <!-- UPDATE COMPLAINT STATUS -->
 
-    <input
-        type="hidden"
-        name="csrf_token"
-        value="{{ csrf_token() }}"
-    >
+                    <form
+                        method="POST"
+                        action="{{ url_for(
+                            'update_complaint_status',
+                            complaint_id=complaint.id
+                        ) }}"
+                        class="status-update-form"
+                    >
 
-    <label>Update Complaint Status</label>
+                        <input
+                            type="hidden"
+                            name="csrf_token"
+                            value="{{ csrf_token() }}"
+                        >
 
-    <select name="status" class="form-input" required>
+                        <label>Update Complaint Status</label>
 
-        <option value="SUBMITTED"
-            {% if complaint.status == "SUBMITTED" %}selected{% endif %}>
-            Submitted
-        </option>
+                        <select name="status" class="form-input" required>
 
-        <option value="IN_PROGRESS"
-            {% if complaint.status == "IN_PROGRESS" %}selected{% endif %}>
-            In Progress
-        </option>
+                            <option value="SUBMITTED"
+                                {% if complaint.status == "SUBMITTED" %}selected{% endif %}>
+                                Submitted
+                            </option>
 
-        <option value="RESOLVED"
-            {% if complaint.status == "RESOLVED" %}selected{% endif %}>
-            Resolved
-        </option>
+                            <option value="IN_PROGRESS"
+                                {% if complaint.status == "IN_PROGRESS" %}selected{% endif %}>
+                                In Progress
+                            </option>
 
-    </select>
+                            <option value="RESOLVED"
+                                {% if complaint.status == "RESOLVED" %}selected{% endif %}>
+                                Resolved
+                            </option>
 
-    <button type="submit" class="auth-submit">
-        Update Status
-    </button>
+                        </select>
 
-</form>
+                        <button type="submit" class="auth-submit">
+                            Update Status
+                        </button>
+
+                    </form>
+
+                    <!-- COMPLAINT IMAGE -->
+
                     {% if complaint.image_filename %}
 
                         <div class="complaint-image">
+
                             <img
                                 src="{{ url_for(
                                     'complaint_image',
@@ -125,9 +255,91 @@
                                 alt="Complaint image"
                                 loading="lazy"
                             >
+
                         </div>
 
                     {% endif %}
+
+                    <!-- ADD ADMIN REMARK -->
+
+                    <div class="complaint-remarks-section">
+
+                        <h3>Admin Remarks</h3>
+
+                        <form
+                            method="POST"
+                            action="{{ url_for(
+                                'add_complaint_remark',
+                                complaint_id=complaint.id
+                            ) }}"
+                            class="remark-form"
+                        >
+
+                            <input
+                                type="hidden"
+                                name="csrf_token"
+                                value="{{ csrf_token() }}"
+                            >
+
+                            <label for="remark-{{ complaint.id }}">
+                                Add a remark or update
+                            </label>
+
+                            <textarea
+                                id="remark-{{ complaint.id }}"
+                                name="remark"
+                                class="form-input"
+                                rows="3"
+                                maxlength="1000"
+                                placeholder="Write an update about this complaint..."
+                                required
+                            ></textarea>
+
+                            <button type="submit" class="auth-submit">
+                                Add Remark
+                            </button>
+
+                        </form>
+
+                        <!-- REMARK HISTORY -->
+
+                        <div class="remark-history">
+
+                            <h4>Previous Updates</h4>
+
+                            {% if complaint.remarks %}
+
+                                {% for remark in complaint.remarks|sort(attribute='created_at', reverse=true) %}
+
+                                    <div class="remark-item">
+
+                                        <p>{{ remark.remark }}</p>
+
+                                        <small>
+                                            Added by:
+                                            {{ remark.admin.full_name }}
+                                        </small>
+
+                                        <br>
+
+                                        <small>
+                                            Date:
+                                            {{ remark.created_at.strftime('%d %b %Y, %I:%M %p') }}
+                                        </small>
+
+                                    </div>
+
+                                {% endfor %}
+
+                            {% else %}
+
+                                <p>No remarks have been added yet.</p>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
 
                 </div>
 
